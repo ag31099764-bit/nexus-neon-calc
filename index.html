@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS NEON CALC</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at top,#211447,#050711 65%);
+ font-family:Arial;color:white;
+}
+.calculator{
+ width:330px;padding:22px;
+ background:#101326;
+ border:1px solid #00eaff;
+ border-radius:24px;
+ box-shadow:0 0 25px #00dfff55,0 0 55px #8c35ff33;
+}
+h2{text-align:center;color:#00eaff;
+ text-shadow:0 0 12px #00eaff;letter-spacing:3px}
+#display{
+ width:100%;height:85px;
+ background:#070b19;color:#00f5ff;
+ border:1px solid #8c35ff;
+ border-radius:12px;
+ text-align:right;font-size:32px;
+ padding:15px;margin-bottom:18px;
+ box-shadow:inset 0 0 15px #00eaff22;
+}
+.keys{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:10px;
+}
+button{
+ height:62px;border:1px solid #303b64;
+ border-radius:12px;background:#191e36;
+ color:white;font-size:21px;
+ cursor:pointer;transition:.15s;
+}
+button:hover{
+ background:#30365c;
+ box-shadow:0 0 15px #00eaff;
+ transform:scale(1.04);
+}
+.operator{color:#d58aff;border-color:#873bff}
+.equal{
+ background:#00d9ff;color:#07101c;
+ font-weight:bold;border:none;
+ box-shadow:0 0 15px #00d9ff88;
+}
+.clear{color:#ff6688}
+</style>
+</head>
+<body>
+<div class="calculator">
+<h2>NEXUS CALC</h2>
+<input id="display" value="0" readonly>
+<div class="keys">
+<button class="clear" onclick="clearAll()">AC</button>
+<button onclick="del()">DEL</button>
+<button class="operator" onclick="add('%')">%</button>
+<button class="operator" onclick="add('/')">÷</button>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="operator" onclick="add('*')">×</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="operator" onclick="add('-')">−</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="operator" onclick="add('+')">+</button>
+
+<button onclick="add('00')">00</button>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+</div>
+</div>
+
+<script>
+const display=document.getElementById("display");
+function add(value){
+ if(display.value==="Error") display.value="0";
+ if(display.value==="0" && /[0-9.]/.test(value))
+ display.value=value;
+ else display.value+=value;
+}
+function clearAll(){display.value="0"}
+function del(){
+ display.value=display.value.slice(0,-1)||"0";
+}
+function calculate(){
+ try{
+  let expression=display.value;
+  if(!/^[0-9+\-*/%.() ]+$/.test(expression))
+  throw Error();
+  let result=Function('"use strict";return ('+expression+')')();
+  if(!Number.isFinite(result))throw Error();
+  display.value=String(Number(result.toFixed(10)));
+ }catch(e){display.value="Error"}
+}
+</script>
+</body>
+</html>
